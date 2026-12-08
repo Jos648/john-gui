@@ -1,6 +1,0 @@
-# SecSuite Qorunan Giriş Faylı (Parollar şifrələnib və bu cihaza bağlanıb)
-# Şifrəni dəyişmək üçün yalnız 'parol:' sətrinə yeni şifrəni yaz və yadda saxla.
-
-login:yuffki
-parol:pbkdf2_sha256$b23af25370e38c33d9e94c5844013b05$6210f9bfdee3c7ea4faa2e1ff53a1790d240a73502c7dcfa1b5d8308322b0a4d
-device_sig:3749465845d5f936cc4b56eed717452821ed30c601b825f178e28cc69000776f
