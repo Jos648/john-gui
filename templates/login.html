@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecSuite — Giriş Paneli</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  .login-wrap{
+    position:relative;
+    z-index:1;
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    padding:20px;
+  }
+  .login-card{
+    width:100%;
+    max-width:440px;
+    background:var(--panel);
+    backdrop-filter:blur(12px);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:28px 26px;
+    box-shadow:var(--shadow);
+  }
+  .login-brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .login-notice{
+    border-radius:10px;
+    padding:11px 13px;
+    font-size:12.5px;
+    line-height:1.45;
+    margin-bottom:16px;
+  }
+  .login-notice.warn{
+    background:var(--danger-dim);
+    border:1px solid rgba(255,92,108,.45);
+    color:#ffd3d8;
+  }
+  .login-notice.ok{
+    background:var(--accent-dim);
+    border:1px solid rgba(44,230,155,.4);
+    color:#c9ffea;
+  }
+  .login-form{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .pass-row{
+    position:relative;
+    display:flex;
+    align-items:center;
+  }
+  .pass-row input{
+    width:100%;
+    padding-right:44px;
+    background:var(--panel3);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:10px 44px 10px 12px;
+    border-radius:9px;
+    font-size:13.5px;
+  }
+  .pass-toggle{
+    position:absolute;
+    right:8px;
+    background:transparent;
+    border:none;
+    color:var(--muted);
+    cursor:pointer;
+    font-size:14px;
+    padding:4px 6px;
+  }
+  .login-err{
+    min-height:18px;
+    font-size:12.8px;
+    color:var(--danger);
+    margin-top:4px;
+  }
+  .login-foot{
+    margin-top:18px;
+    padding-top:14px;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:12px;
+    color:var(--muted);
+  }
+  .login-foot span{color:var(--accent);font-weight:700;}
+</style>
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-icon">🔐</div>
+        <div>
+          <div class="brand-title">SecSuite Giriş</div>
+          <div class="brand-sub">John · Holehe · Maigret · OSINT</div>
+        </div>
+      </div>
+
+      {% if login_file_exists %}
+      <div class="login-notice ok">
+        ✓ <code>login.txt</code> faylı tapıldı. Faylda göstərdiyin login və parol ilə daxil ol.
+      </div>
+      {% else %}
+      <div class="login-notice warn">
+        ⚠ <strong>Qeydiyyatdan keçməmisən!</strong><br>
+        <code>login.txt</code> faylı tapılmadı. Daxil olmaq üçün <code>login.numune.txt</code> faylını kopyalayıb adını <code>login.txt</code> et və içində öz login/parolunu yaz.
+      </div>
+      {% endif %}
+
+      <form id="loginForm" class="login-form">
+        <label>Login
+          <input type="text" id="loginInput" placeholder="İstifadəçi adını daxil et" autocomplete="username" required>
+        </label>
+        <label>Parol
+          <div class="pass-row">
+            <input type="password" id="parolInput" placeholder="Parolu daxil et" autocomplete="current-password" required>
+            <button type="button" id="togglePassBtn" class="pass-toggle" title="Göstər/Gizlət">👁</button>
+          </div>
+        </label>
+        <button type="submit" id="loginSubmitBtn" class="btn primary" style="justify-content:center;">🔓 Daxil Ol</button>
+      </form>
+
+      <div id="loginError" class="login-err"></div>
+
+      <div class="login-foot">
+        <div>created by <span>Jos648</span></div>
+        <div>Local Auth Gate</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const form = document.getElementById("loginForm");
+  const loginInput = document.getElementById("loginInput");
+  const parolInput = document.getElementById("parolInput");
+  const loginError = document.getElementById("loginError");
+  const togglePassBtn = document.getElementById("togglePassBtn");
+
+  togglePassBtn.addEventListener("click", () => {
+    parolInput.type = parolInput.type === "password" ? "text" : "password";
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    loginError.textContent = "";
+    const login = loginInput.value.trim();
+    const parol = parolInput.value;
+
+    const r = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ login, parol }),
+    });
+    const data = await r.json();
+    if (!r.ok || !data.ok) {
+      loginError.textContent = data.error || "Qeydiyyatdan keçməmisən!";
+      return;
+    }
+    window.location.href = "/";
+  });
+</script>
+</body>
+</html>

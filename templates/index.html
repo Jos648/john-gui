@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecSuite — John · Holehe · Maigret · OSINT</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-text">
+          <div class="brand-title">SecSuite</div>
+          <div class="brand-sub">5-in-1 OSINT &amp; Hash Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="john">
+          <span class="nav-ico">🔓</span>
+          <span class="nav-label">
+            <strong>John the Ripper</strong>
+            <small>Hash &amp; Parol Analizi</small>
+          </span>
+        </button>
+        <button class="nav-btn" data-tab="holehe">
+          <span class="nav-ico">🔎</span>
+          <span class="nav-label">
+            <strong>Holehe OSINT</strong>
+            <small>E-poçt Hesab Axtarışı</small>
+          </span>
+          <span class="nav-pill" id="holeheNavBadge">120+</span>
+        </button>
+        <button class="nav-btn" data-tab="maigret">
+          <span class="nav-ico">🕵️</span>
+          <span class="nav-label">
+            <strong>Maigret OSINT</strong>
+            <small>Username Dosye Axtarışı</small>
+          </span>
+          <span class="nav-pill" id="maigretNavBadge">6K+</span>
+        </button>
+        <button class="nav-btn" data-tab="deepsearch">
+          <span class="nav-ico">🌐</span>
+          <span class="nav-label">
+            <strong>Deep Search</strong>
+            <small>Google Dork &amp; OSINT Yaddaşı</small>
+          </span>
+          <span class="nav-pill" id="historyNavBadge">0</span>
+        </button>
+        <button class="nav-btn" data-tab="analyzer">
+          <span class="nav-ico">🧠</span>
+          <span class="nav-label">
+            <strong>Analiz &amp; İstifadə</strong>
+            <small>Fayl Uyğunluğu &amp; Plan</small>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-status">
+        <div class="status-label">Sistem Statusu</div>
+        <div id="statusBadge" class="badge badge-unknown">yoxlanılır...</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="creator-badge">created by <span>Jos648</span></div>
+        <p class="legal-note">Yalnız öz faylların və icazəli testlər üçün istifadə et.</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="pageTitle">🔓 John the Ripper</h1>
+          <p id="pageSubtitle" class="muted">Hash çıxarma, wordlist/mask hücumları və nəticə analizi</p>
+        </div>
+        <div class="topbar-right">
+          <div class="mobile-tabs">
+            <button class="m-tab active" data-tab="john">🔓 John</button>
+            <button class="m-tab" data-tab="holehe">🔎 Holehe</button>
+            <button class="m-tab" data-tab="maigret">🕵️ Maigret</button>
+            <button class="m-tab" data-tab="deepsearch">🌐 Deep</button>
+            <button class="m-tab" data-tab="analyzer">🧠 Analiz</button>
+          </div>
+          <span class="creator-pill">created by Jos648</span>
+          <button id="logoutBtn" class="btn ghost sm" title="Hesabdan çıx">🚪 Çıxış{% if current_user %} ({{ current_user }}){% endif %}</button>
+        </div>
+      </header>
+
+      <!-- TAB 1: JOHN THE RIPPER -->
+      <main id="tab-john" class="tab-panel active">
+        <div class="grid-2">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <span class="step-pill">01</span>
+                <h2>Fayl Yüklə &amp; Hash Çıxar</h2>
+              </div>
+            </div>
+            <p class="muted">Hash faylını birbaşa yüklə və ya zip/rar/pdf/office/kdbx faylı seç — uyğun 2john aləti ilə hash çıxar.</p>
+            <div class="dropzone" id="dropzone">
+              <div class="drop-icon">📁</div>
+              <div class="drop-title">Faylı buraya sürüklə və ya klikləyib seç</div>
+              <div class="drop-sub">.zip, .rar, .pdf, .docx, .kdbx, .txt, .hash</div>
+              <input type="file" id="fileInput" hidden>
+            </div>
+            <div id="uploadInfo" class="info"></div>
+            <div id="selectedTool" class="info accent-text"></div>
+            <div class="actions-row">
+              <button id="convertBtn" class="btn secondary" disabled>⚙ Hash-a çevir</button>
+            </div>
+            <pre id="convertPreview" class="log small" style="display:none;"></pre>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <span class="step-pill">02</span>
+                <h2>Hücum Tənzimləmələri</h2>
+              </div>
+            </div>
+            <div class="form-grid">
+              <label>Hash faylı
+                <select id="hashFileSelect"><option value="">— seçilməyib —</option></select>
+              </label>
+              <label>Format (boş = avtomatik)
+                <input type="text" id="formatInput" placeholder="məs: zip, NT, raw-md5">
+              </label>
+              <label>Hücum rejimi
+                <select id="modeSelect">
+                  <option value="wordlist">Wordlist + Rules</option>
+                  <option value="incremental">Incremental (brute-force)</option>
+                  <option value="mask">Mask</option>
+                  <option value="single">Single</option>
+                </select>
+              </label>
+              <label id="wordlistWrap">Wordlist
+                <select id="wordlistSelect"></select>
+              </label>
+              <label id="maskWrap" style="display:none;">Mask şablonu
+                <input type="text" id="maskInput" placeholder="?l?l?l?l?d?d">
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="controls">
+              <button id="startBtn" class="btn primary">▶ Başlat</button>
+              <button id="stopBtn" class="btn danger" disabled>■ Dayandır</button>
+              <button id="showBtn" class="btn secondary">👁 Nəticələri göstər</button>
+            </div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <span class="step-pill">03</span>
+              <h2>Canlı Terminal Çıxışı</h2>
+            </div>
+            <button id="clearLogBtn" class="btn ghost sm">Təmizlə</button>
+          </div>
+          <pre id="log" class="log"></pre>
+          <pre id="showOutput" class="log small success-log" style="display:none;"></pre>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <span class="step-pill">🧰</span>
+              <h2>Dəstəklənən 2john Alətləri (107 növ)</h2>
+            </div>
+            <input type="text" id="capSearch" class="search-input" placeholder="Alət və ya uzantı axtar (məs: zip, pdf)...">
+          </div>
+          <p class="muted">Kateqoriyaya klikləyib aç, lazım olan aləti seç — yüklədiyin fayl ona görə hash-a çevriləcək.</p>
+          <div id="capList" class="cap-list"></div>
+        </section>
+      </main>
+
+      <!-- TAB 2: HOLEHE OSINT -->
+      <main id="tab-holehe" class="tab-panel">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <span class="step-pill">OSINT</span>
+              <h2>Holehe E-poçt Hesab Axtarışı</h2>
+            </div>
+            <span class="muted">120+ platformada qeydiyyat yoxlanışı</span>
+          </div>
+
+          <div class="holehe-form">
+            <div class="email-input-wrap">
+              <input type="email" id="holeheEmail" placeholder="Hədəf e-poçt (məs: example@gmail.com)" autocomplete="off">
+            </div>
+            <label class="inline-field">
+              <span>Timeout (san)</span>
+              <input type="number" id="holeheTimeout" value="10" min="3" max="30">
+            </label>
+            <button id="holeheStartBtn" class="btn primary">🔎 Axtarışı Başlat</button>
+            <button id="holeheStopBtn" class="btn danger" disabled>■ Dayandır</button>
+            <button id="holeheExportBtn" class="btn secondary" disabled>⬇ CSV Yüklə</button>
+          </div>
+
+          <div class="holehe-options" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <label class="checkbox-label">
+              <input type="checkbox" id="holeheNoPwRec">
+              <span>Şifrə bərpası göndərə bilən bəzi saytları atla (<code>-NP</code>: adobe, mail.ru, ok.ru, samsung)</span>
+            </label>
+            <button id="holeheToMaigretBtn" class="btn secondary sm" disabled title="E-poçtdan çıxan istifadəçi adını Maigret ilə axtar">🕵️ Username Info Axtar (Maigret)</button>
+          </div>
+
+          <div id="holeheError" class="info error-text"></div>
+
+          <div class="progress-wrap" id="holeheProgressWrap" style="display:none;">
+            <div class="progress-meta">
+              <span id="holeheProgressText">0 / 0 sayt yoxlanıldı</span>
+              <span id="holeheElapsedText">0.0s</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="holeheProgressFill" style="width:0%"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="kpi-grid">
+          <div class="kpi-card kpi-found">
+            <div class="kpi-label">Tapıldı [+]</div>
+            <div class="kpi-value" id="kpiFound">0</div>
+          </div>
+          <div class="kpi-card kpi-none">
+            <div class="kpi-label">Tapılmadı [-]</div>
+            <div class="kpi-value" id="kpiNotFound">0</div>
+          </div>
+          <div class="kpi-card kpi-limit">
+            <div class="kpi-label">Rate Limit [x]</div>
+            <div class="kpi-value" id="kpiRateLimit">0</div>
+          </div>
+          <div class="kpi-card kpi-err">
+            <div class="kpi-label">Xəta [!]</div>
+            <div class="kpi-value" id="kpiError">0</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head wrap">
+            <div class="filter-pills">
+              <button class="pill active" data-filter="clean">Təmiz (+ / -)</button>
+              <button class="pill" data-filter="found">Yalnız tapılanlar [+]</button>
+              <button class="pill" data-filter="all">Hamısı</button>
+              <button class="pill" data-filter="rateLimit">Rate Limit [x]</button>
+              <button class="pill" data-filter="error">Xəta [!]</button>
+            </div>
+            <input type="text" id="holeheSearch" class="search-input" placeholder="Platforma və ya kateqoriya axtar...">
+          </div>
+
+          <div class="table-wrap">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>Status</th>
+                  <th>Platforma / Domain</th>
+                  <th>Kateqoriya</th>
+                  <th>Əlavə Məlumat (Recovery / Phone / Info)</th>
+                </tr>
+              </thead>
+              <tbody id="holeheResultsBody">
+                <tr>
+                  <td colspan="4" class="empty-cell">Hələ axtarış aparılmayıb. Yuxarıda e-poçt ünvanı daxil edib axtarışı başlat.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <!-- TAB 3: MAIGRET OSINT -->
+      <main id="tab-maigret" class="tab-panel">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <span class="step-pill">OSINT</span>
+              <h2>Maigret İstifadəçi Adı (Username) Axtarışı</h2>
+            </div>
+            <span class="muted">Sosial şəbəkələr və minlərlə saytda profil axtarışı</span>
+          </div>
+
+          <div class="holehe-form">
+            <div class="email-input-wrap">
+              <input type="text" id="maigretUsername" placeholder="İstifadəçi adı (məs: johndoe)" autocomplete="off">
+            </div>
+            <label class="inline-field select-field">
+              <span>Sayt limiti</span>
+              <select id="maigretTopSites">
+                <option value="150">Top 150 (Sürətli)</option>
+                <option value="500" selected>Top 500 (Tövsiyə)</option>
+                <option value="1500">Top 1500</option>
+                <option value="0">Hamısı (6K+)</option>
+              </select>
+            </label>
+            <label class="inline-field">
+              <span>Timeout (san)</span>
+              <input type="number" id="maigretTimeout" value="10" min="3" max="30">
+            </label>
+            <button id="maigretStartBtn" class="btn primary">🕵️ Axtarışı Başlat</button>
+            <button id="maigretStopBtn" class="btn danger" disabled>■ Dayandır</button>
+            <button id="maigretExportBtn" class="btn secondary" disabled>⬇ CSV Yüklə</button>
+          </div>
+
+          <div class="maigret-extra-row">
+            <label class="tag-input-label">
+              <span>Teqlər (istəyə bağlı, vergüllə):</span>
+              <input type="text" id="maigretTags" placeholder="məs: social, coding, photo, gaming">
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="maigretDisableExtract">
+              <span>Profil səhifəsindən əlavə məlumat çıxarmağı deaktiv et (daha sürətli)</span>
+            </label>
+          </div>
+
+          <div id="maigretError" class="info error-text"></div>
+
+          <div class="progress-wrap" id="maigretProgressWrap" style="display:none;">
+            <div class="progress-meta">
+              <span id="maigretProgressText">0 / 0 sayt yoxlanıldı</span>
+              <span id="maigretElapsedText">0.0s</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="maigretProgressFill" style="width:0%"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="kpi-grid kpi-grid-3">
+          <div class="kpi-card kpi-found">
+            <div class="kpi-label">Tapıldı [+]</div>
+            <div class="kpi-value" id="mKpiClaimed">0</div>
+          </div>
+          <div class="kpi-card kpi-none">
+            <div class="kpi-label">Tapılmadı [-]</div>
+            <div class="kpi-value" id="mKpiAvailable">0</div>
+          </div>
+          <div class="kpi-card kpi-err">
+            <div class="kpi-label">Xəta / Bilinməyən [?]</div>
+            <div class="kpi-value" id="mKpiUnknown">0</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head wrap">
+            <div class="filter-pills maigret-pills">
+              <button class="pill active" data-filter="claimed">Yalnız tapılanlar [+]</button>
+              <button class="pill" data-filter="clean">Təmiz (+ / -)</button>
+              <button class="pill" data-filter="all">Hamısı</button>
+              <button class="pill" data-filter="unknown">Xəta / Bilinməyən [?]</button>
+            </div>
+            <input type="text" id="maigretSearch" class="search-input" placeholder="Platforma, teq və ya URL axtar...">
+          </div>
+
+          <div class="table-wrap">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>Status</th>
+                  <th>Platforma</th>
+                  <th>Profil Linki</th>
+                  <th>Teqlər &amp; Məlumat</th>
+                </tr>
+              </thead>
+              <tbody id="maigretResultsBody">
+                <tr>
+                  <td colspan="4" class="empty-cell">Hələ axtarış aparılmayıb. Yuxarıda istifadəçi adı daxil edib axtarışı başlat.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <!-- TAB 4: DEEP SEARCH & OSINT HISTORY -->
+      <main id="tab-deepsearch" class="tab-panel">
+        <div class="grid-2">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <span class="step-pill">01</span>
+                <h2>Google Derin Araşdırma (Deep Search)</h2>
+              </div>
+            </div>
+            <p class="muted">Xüsusi açar sözlər və Google Dork operatorları ilə dərin axtarış sorğusu qur.</p>
+
+            <div class="form-grid">
+              <label style="grid-column: 1 / -1;">Açar söz / Hədəf (Ad, E-poçt, Username)
+                <input type="text" id="dsQuery" placeholder='məs: "ali.veliyev" və ya johndoe@gmail.com'>
+              </label>
+              <label>Sayt / Domain (<code>site:</code>)
+                <input type="text" id="dsSite" placeholder="məs: t.me, github.com, linkedin.com">
+              </label>
+              <label>Fayl növü (<code>filetype:</code>)
+                <select id="dsFiletype">
+                  <option value="">— Hamısı —</option>
+                  <option value="pdf">PDF (.pdf)</option>
+                  <option value="docx">Word (.docx)</option>
+                  <option value="xlsx">Excel (.xlsx)</option>
+                  <option value="txt">Mətn (.txt)</option>
+                  <option value="csv">CSV (.csv)</option>
+                  <option value="json">JSON (.json)</option>
+                  <option value="sql">SQL (.sql)</option>
+                  <option value="log">Log (.log)</option>
+                </select>
+              </label>
+              <label>URL içində (<code>inurl:</code>)
+                <input type="text" id="dsInurl" placeholder="məs: profile, user, admin">
+              </label>
+              <label>Başlıqda (<code>intitle:</code>)
+                <input type="text" id="dsIntitle" placeholder="məs: index of, cv, resume">
+              </label>
+              <label>Mətn içində (<code>intext:</code>)
+                <input type="text" id="dsIntext" placeholder="məs: password, contact, phone">
+              </label>
+              <label>Hariç tut (<code>-</code>)
+                <input type="text" id="dsExclude" placeholder="məs: pinterest facebook">
+              </label>
+            </div>
+
+            <div class="holehe-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="dsExact">
+                <span>Əsas açar sözü dırnaq içində tam uyğunluq kimi axtar (<code>"..."</code>)</span>
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="preset-row">
+              <span class="muted" style="margin:0;">Hazır şablonlar:</span>
+              <button class="pill ds-preset" data-preset="social">Sosial &amp; Forum İzleri</button>
+              <button class="pill ds-preset" data-preset="telegram">Telegram &amp; GitHub</button>
+              <button class="pill ds-preset" data-preset="docs">Açıq Sənədlər</button>
+              <button class="pill ds-preset" data-preset="mentions">E-poçt / Username İzleri</button>
+            </div>
+
+            <pre id="dsPreview" class="log small" style="min-height:48px;color:var(--accent);"></pre>
+
+            <div class="controls" style="margin-top:12px;">
+              <button id="dsOpenGoogleBtn" class="btn primary">🌐 Google-da Axtar</button>
+              <button id="dsCopyBtn" class="btn secondary">📋 Sorgunu Kopyala</button>
+              <button id="dsSaveBtn" class="btn secondary">💾 Yaddaşa Yaz &amp; Analizə Ötür</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <span class="step-pill">02</span>
+                <h2>Əvvəlki OSINT Araşdırmaları</h2>
+              </div>
+              <button id="osintClearHistoryBtn" class="btn ghost sm">Tarixçəni Təmizlə</button>
+            </div>
+            <p class="muted">Holehe, Maigret və Deep Search nəticələri avtomatik bura yığılır. Hədəfi seçib bir kliklə axtarışa verə bilərsən.</p>
+
+            <div class="manual-note-row">
+              <input type="text" id="osintNoteTarget" placeholder="Əl ilə hədəf / qeyd əlavə et (e-poçt, ad, domain)...">
+              <button id="osintAddNoteBtn" class="btn secondary sm">+ Əlavə Et</button>
+            </div>
+
+            <div id="osintHistoryList" class="history-list">
+              <div class="muted">Hələ saxlanmış OSINT araşdırması yoxdur.</div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- TAB 5: FILE/HASH ANALYZER & ACTIONABLE OSINT GUIDE -->
+      <main id="tab-analyzer" class="tab-panel">
+        <div class="grid-2">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <span class="step-pill">01</span>
+                <h2>Fayl &amp; Hash Analizatoru</h2>
+              </div>
+            </div>
+            <p class="muted">ZIP, RAR, 7z, PDF, Office, KeePass, PCAP və ya hash mətnini yüklə — hansı alətə və formata uyğun olduğunu avtomatik göstərsin.</p>
+
+            <div class="dropzone" id="azDropzone">
+              <div class="drop-icon">🧪</div>
+              <div class="drop-title">Analiz üçün faylı sürüklə və ya seç</div>
+              <div class="drop-sub">.zip, .rar, .7z, .pdf, .docx, .kdbx, .cap, .txt, .hash</div>
+              <input type="file" id="azFileInput" hidden>
+            </div>
+
+            <label style="margin-top:12px;">Və ya hash / Base64 mətnini buraya yapışdır:
+              <textarea id="azTextInput" rows="3" placeholder="məs: 5d41402abc4b2a76b9719d911017c592 və ya $pkzip$..."></textarea>
+            </label>
+
+            <div class="controls" style="margin-top:12px;">
+              <button id="azAnalyzeTextBtn" class="btn primary">🔍 Mətni Analiz Et</button>
+            </div>
+            <div id="azError" class="info error-text"></div>
+
+            <div id="azResultCard" class="az-result" style="display:none;">
+              <div class="az-header">
+                <strong id="azDetectedType">—</strong>
+                <span id="azFileMeta" class="cat-chip">—</span>
+              </div>
+              <p id="azSummary" class="muted" style="margin:8px 0 12px;"></p>
+              <div class="az-specs">
+                <div><span>Uyğun 2john aləti:</span> <strong id="azTool">—</strong></div>
+                <div><span>John formatı:</span> <strong id="azFormat">—</strong></div>
+                <div><span>Tövsiyə edilən rejim:</span> <strong id="azMode">—</strong></div>
+                <div><span>Hazırlıq statusu:</span> <strong id="azReady">—</strong></div>
+              </div>
+              <div id="azRuntimeWarn" class="info error-text" style="display:none;"></div>
+              <ul id="azSteps" class="az-steps"></ul>
+              <pre id="azPreview" class="log small" style="display:none;"></pre>
+              <div class="controls" style="margin-top:12px;">
+                <button id="azSendToJohnBtn" class="btn primary">🔓 John the Ripper-ə Göndər</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <span class="step-pill">02</span>
+                <h2>Toplanmış Məlumatları Nə Üçün İstifadə Etməli?</h2>
+              </div>
+              <button id="refreshUseCasesBtn" class="btn ghost sm">🔄 Yenilə</button>
+            </div>
+            <p class="muted">Holehe, Maigret, Deep Search və Fayl Analizatorundan gələn məlumatlara əsasən növbəti addım bələdçisi:</p>
+            <div id="useCasesList" class="usecases-list"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

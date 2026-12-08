@@ -1,0 +1,372 @@
+[
+  {
+    "id": "a48299b130",
+    "kind": "maigret",
+    "target": "defneya",
+    "summary": "17 profil tapıldı (509 yoxlanıldı)",
+    "details": {
+      "claimed": [
+        {
+          "site": "Telegram",
+          "url": "https://t.me/defneya",
+          "tags": [
+            "messaging",
+            "social"
+          ],
+          "ids": {
+            "fullname": "S",
+            "image": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSIgdmlld0JveD0iMCAwIDEwMCAxMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BPGRlZnM%2BPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCUiIHgyPSIwJSIgeTE9IjAlIiB5Mj0iMTAwJSI%2BPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzcyZDVmZCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzJhOWVmMSIvPjwvbGluZWFyR3JhZGllbnQ%2BPC9kZWZzPjxzdHlsZT50ZXh0e2ZvbnQ6NjAwIDQ0cHggLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsJ1NlZ29lIFVJJyxSb2JvdG8sSGVsdmV0aWNhLEFyaWFsLHNhbnMtc2VyaWYsJ0FwcGxlIENvbG9yIEVtb2ppJywnU2Vnb2UgVUkgRW1vamknLCdTZWdvZSBVSSBTeW1ib2wnOy13ZWJraXQtdXNlci1zZWxlY3Q6bm9uZTt1c2VyLXNlbGVjdDpub25lfTwvc3R5bGU%2BPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9InVybCgjZykiLz48dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI1MCIgeT0iNjYiIGZpbGw9IiNmZmYiPlM8L3RleHQ%2BPC9zdmc%2B"
+          }
+        },
+        {
+          "site": "Discord",
+          "url": "https://discord.com",
+          "tags": [
+            "gaming",
+            "messaging",
+            "social"
+          ],
+          "ids": {}
+        },
+        {
+          "site": "GitHub",
+          "url": "https://github.com/defneya",
+          "tags": [
+            "business",
+            "coding",
+            "networking"
+          ],
+          "ids": {
+            "uid": "151369632",
+            "image": "https://avatars.githubusercontent.com/u/151369632?v=4",
+            "created_at": "2023-11-18T10:59:04Z",
+            "follower_count": "0",
+            "following_count": "0",
+            "public_gists_count": "0",
+            "public_repos_count": "0"
+          }
+        },
+        {
+          "site": "Academia.edu",
+          "url": "https://independent.academia.edu/defneya",
+          "tags": [
+            "education",
+            "research",
+            "sharing"
+          ],
+          "ids": {
+            "uid": "261920689",
+            "username": "defneya",
+            "fullname": "defne ya",
+            "image": "https://0.academia-photos.com/261920689/158988108/148642070/s65_defne.ya.png",
+            "created_at": "2023-03-16T10:40:08.195-07:00"
+          }
+        },
+        {
+          "site": "Pinterest",
+          "url": "https://www.pinterest.com/defneya/",
+          "tags": [
+            "art",
+            "design",
+            "photo",
+            "sharing",
+            "social"
+          ],
+          "ids": {
+            "uid": "782641378902457411",
+            "username": "defneya",
+            "fullname": "Defne Yalcin",
+            "image": "https://i.pinimg.com/280x280_RS/cc/a1/81/cca18197ecc5b47b5c3d50af18c2f724.jpg",
+            "follower_count": "3",
+            "following_count": "7",
+            "posts_count": "450",
+            "board_count": "17",
+            "is_private": "False",
+            "is_indexed": "True",
+            "is_partner": "False",
+            "is_verified_merchant": "False",
+            "is_website_verified": "False",
+            "created_at": "Tue, 15 Aug 2017 12:57:08 +0000",
+            "latest_activity_at": "Thu, 26 Nov 2026 19:50:54 +0000"
+          }
+        },
+        {
+          "site": "Twitch",
+          "url": "https://twitchtracker.com/defneya",
+          "tags": [
+            "gaming",
+            "social",
+            "streaming"
+          ],
+          "ids": {
+            "twitch_channel_id": "662150763",
+            "twitch_username": "defneya",
+            "created_at": "2021-03-14 17:03:16"
+          }
+        },
+        {
+          "site": "Duolingo",
+          "url": "https://www.duolingo.com/profile/defneya",
+          "tags": [
+            "apps",
+            "education"
+          ],
+          "ids": {}
+        },
+        {
+          "site": "Paypal",
+          "url": "https://www.paypal.com/paypalme/defneya",
+          "tags": [
+            "apps",
+            "business",
+            "finance",
+            "fintech"
+          ],
+          "ids": {}
+        },
+        {
+          "site": "Letterboxd",
+          "url": "https://letterboxd.com/defneya",
+          "tags": [
+            "movies",
+            "review",
+            "social"
+          ],
+          "ids": {
+            "username": "defneya",
+            "fullname": "DefneYa",
+            "bio": "DefneYa uses Letterboxd to share film reviews and lists. Favorites: Wanted (2008), Mean Girls (2004), Angus, Thongs and Perfect Snogging (2008), Horrible Bosses (2011).",
+            "image": "https://s.ltrbxd.com/static/img/avatar1000-BdGBhe59.png"
+          }
+        },
+        {
+          "site": "Wattpad",
+          "url": "https://www.wattpad.com/user/defneya",
+          "tags": [
+            "reading",
+            "social",
+            "writing"
+          ],
+          "ids": {
+            "username": "Defneya",
+            "image": "https://img.wattpad.com/useravatar/d.128.jpg",
+            "gender": "female",
+            "is_verified": "False",
+            "is_private": "False",
+            "follower_count": "0",
+            "following_count": "2",
+            "posts_count": "0",
+            "created_at": "2021-12-20T12:53:31Z"
+          }
+        },
+        {
+          "site": "Roblox",
+          "url": "https://www.roblox.com/user.aspx?username=defneya",
+          "tags": [
+            "gaming"
+          ],
+          "ids": {
+            "username": "defneya",
+            "uid": "833470166",
+            "image": "https://tr.rbxcdn.com/30DAY-Avatar-DBA423E4AFD976DEDF14868D8183097A-Png/352/352/Avatar/Png/noFilter"
+          }
+        },
+        {
+          "site": "BuzzFeed",
+          "url": "https://buzzfeed.com/defneya",
+          "tags": [
+            "news",
+            "social"
+          ],
+          "ids": {
+            "uuid": "056bef3c-afb9-4674-8874-762ea5929fb3",
+            "id": "3962562",
+            "fullname": "DefneYa",
+            "username": "defneya",
+            "posts_count": "0",
+            "created_at": "2015-11-16 11:44:56 UTC",
+            "is_community_user": "True",
+            "is_deleted": "False"
+          }
+        },
+        {
+          "site": "Hackerrank",
+          "url": "https://www.hackerrank.com/profile/defneya",
+          "tags": [
+            "business",
+            "coding",
+            "education"
+          ],
+          "ids": {
+            "uid": "9154968",
+            "username": "defneya",
+            "fullname": "Defne Yalcin",
+            "country": "Netherlands",
+            "image": "https://d1ce3iv5vajdy.cloudfront.net/hackerrank/assets/gravatar.jpg",
+            "created_at": "2020-07-05T21:39:40.000Z",
+            "follower_count": "0",
+            "is_admin": "False",
+            "is_deleted": "False"
+          }
+        },
+        {
+          "site": "VSCO",
+          "url": "https://vsco.co/defneya",
+          "tags": [
+            "art",
+            "photo",
+            "social"
+          ],
+          "ids": {
+            "uid": "188262998",
+            "username": "defneya",
+            "fullname": "defneya",
+            "image": "https://rassets.vsco.co/avatars/avatar-other.png?c=1&d=1&w=300"
+          }
+        },
+        {
+          "site": "Memrise",
+          "url": "https://www.memrise.com/user/defneya/",
+          "tags": [
+            "apps",
+            "education"
+          ],
+          "ids": {}
+        },
+        {
+          "site": "Smule",
+          "url": "https://www.smule.com/defneya",
+          "tags": [
+            "apps",
+            "music",
+            "social"
+          ],
+          "ids": {}
+        },
+        {
+          "site": "GitHubGist [GitHub]",
+          "url": "https://gist.github.com/defneya",
+          "tags": [
+            "coding",
+            "sharing"
+          ],
+          "ids": {}
+        }
+      ]
+    },
+    "created_at": "2026-12-03 10:46:21"
+  },
+  {
+    "id": "e356ac513d",
+    "kind": "holehe",
+    "target": "glite8947@gmail.com",
+    "summary": "0 hesab tapıldı (123 yoxlanıldı)",
+    "details": {
+      "found": []
+    },
+    "created_at": "2026-12-03 10:45:13"
+  },
+  {
+    "id": "c74e2557bc",
+    "kind": "maigret",
+    "target": "glite8947",
+    "summary": "1 profil tapıldı (503 yoxlanıldı)",
+    "details": {
+      "claimed": [
+        {
+          "site": "Memrise",
+          "url": "https://www.memrise.com/user/glite8947/",
+          "tags": [
+            "apps",
+            "education"
+          ],
+          "ids": {}
+        }
+      ]
+    },
+    "created_at": "2026-12-03 10:45:05"
+  },
+  {
+    "id": "ff3397704e",
+    "kind": "holehe",
+    "target": "yusidlenos@gmail.com",
+    "summary": "3 hesab tapıldı (120 yoxlanıldı)",
+    "details": {
+      "found": [
+        {
+          "domain": "twitter.com",
+          "category": "social_media",
+          "emailrecovery": null,
+          "phoneNumber": null,
+          "others": null
+        },
+        {
+          "domain": "office365.com",
+          "category": "software",
+          "emailrecovery": null,
+          "phoneNumber": null,
+          "others": null
+        },
+        {
+          "domain": "spotify.com",
+          "category": "music",
+          "emailrecovery": null,
+          "phoneNumber": null,
+          "others": null
+        }
+      ]
+    },
+    "created_at": "2026-12-03 10:44:12"
+  },
+  {
+    "id": "fd71317b3c",
+    "kind": "dork",
+    "target": "\"yusidlenos@gmail.com\" -facebook.com -pinterest.com",
+    "summary": "Google Deep Search sorğusu açıldı",
+    "details": {
+      "base": "yusidlenos@gmail.com",
+      "site": "",
+      "filetype": ""
+    },
+    "created_at": "2026-12-03 10:42:17"
+  },
+  {
+    "id": "92bb418fd8",
+    "kind": "holehe",
+    "target": "yusidlenos@gmail.com",
+    "summary": "4 hesab tapıldı (123 yoxlanıldı)",
+    "details": {
+      "found": [
+        {
+          "domain": "spotify.com",
+          "category": "music",
+          "emailrecovery": null,
+          "phoneNumber": null,
+          "others": null
+        },
+        {
+          "domain": "twitter.com",
+          "category": "social_media",
+          "emailrecovery": null,
+          "phoneNumber": null,
+          "others": null
+        },
+        {
+          "domain": "adobe.com",
+          "category": "software",
+          "emailrecovery": null,
+          "phoneNumber": null,
+          "others": null
+        },
+        {
+          "domain": "office365.com",
+          "category": "software",
+          "emailrecovery": null,
+          "phoneNumber": null,
+          "others": null
+        }
+      ]
+    },
+    "created_at": "2026-12-03 10:40:12"
+  }
+]

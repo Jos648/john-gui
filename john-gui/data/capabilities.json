@@ -1,0 +1,686 @@
+[
+  {
+    "id": "arxiv",
+    "title": "📦 Arxiv faylları",
+    "desc": "Zip, Rar, 7z kimi sıxılmış fayllar.",
+    "items": [
+      {
+        "tool": "zip2john.exe",
+        "exts": [
+          ".zip"
+        ],
+        "desc": "ZIP arxivi. .zip faylının şifrəsini yoxlamaq üçün."
+      },
+      {
+        "tool": "rar2john.exe",
+        "exts": [
+          ".rar"
+        ],
+        "desc": "RAR arxivi. .rar faylının şifrəsini yoxlamaq üçün."
+      },
+      {
+        "tool": "7z2john.pl",
+        "exts": [
+          ".7z"
+        ],
+        "desc": "7-Zip arxivi. .7z faylının şifrəsini yoxlamaq üçün."
+      }
+    ]
+  },
+  {
+    "id": "sened",
+    "title": "📄 Sənədlər",
+    "desc": "Word, Excel, PDF, PowerPoint və bənzər fayllar.",
+    "items": [
+      {
+        "tool": "pdf2john.pl",
+        "exts": [
+          ".pdf"
+        ],
+        "desc": "PDF sənəd. Qorunan PDF faylı üçün."
+      },
+      {
+        "tool": "office2john.py",
+        "exts": [
+          ".docx",
+          ".xlsx",
+          ".pptx",
+          ".doc",
+          ".xls",
+          ".ppt"
+        ],
+        "desc": "Word/Excel/PowerPoint. Microsoft Office faylı üçün."
+      },
+      {
+        "tool": "libreoffice2john.py",
+        "exts": [
+          ".odt",
+          ".ods",
+          ".odp"
+        ],
+        "desc": "LibreOffice sənədi (.odt, .ods, .odp) üçün."
+      },
+      {
+        "tool": "staroffice2john.py",
+        "exts": [
+          ".sdc",
+          ".sdw"
+        ],
+        "desc": "Köhnə StarOffice sənədləri üçün."
+      },
+      {
+        "tool": "iwork2john.py",
+        "exts": [
+          ".pages",
+          ".numbers",
+          ".key"
+        ],
+        "desc": "Apple iWork (Pages, Numbers, Keynote) faylı üçün."
+      },
+      {
+        "tool": "ldif2john.pl",
+        "exts": [
+          ".ldif"
+        ],
+        "desc": "LDAP məlumat faylı (.ldif) üçün."
+      }
+    ]
+  },
+  {
+    "id": "sifre_meneceri",
+    "title": "🔑 Şifrə menecerləri",
+    "desc": "Parolları saxlayan proqramlar.",
+    "items": [
+      {
+        "tool": "keepass2john.exe",
+        "exts": [
+          ".kdbx"
+        ],
+        "desc": "KeePass şifrə meneceri. .kdbx bazası üçün."
+      },
+      {
+        "tool": "lastpass2john.py",
+        "exts": [],
+        "desc": "LastPass şifrə meneceri hesabı üçün."
+      },
+      {
+        "tool": "bitwarden2john.py",
+        "exts": [],
+        "desc": "Bitwarden şifrə meneceri hesabı üçün."
+      },
+      {
+        "tool": "1password2john.py",
+        "exts": [],
+        "desc": "1Password şifrə meneceri hesabı üçün."
+      },
+      {
+        "tool": "dashlane2john.py",
+        "exts": [],
+        "desc": "Dashlane şifrə meneceri hesabı üçün."
+      },
+      {
+        "tool": "enpass2john.py",
+        "exts": [],
+        "desc": "Enpass şifrə meneceri bazası üçün."
+      },
+      {
+        "tool": "pwsafe2john.py",
+        "exts": [
+          ".psafe3"
+        ],
+        "desc": "Password Safe proqramı üçün."
+      },
+      {
+        "tool": "kwallet2john.py",
+        "exts": [],
+        "desc": "KDE Wallet (Linux şifrə anbarı) üçün."
+      },
+      {
+        "tool": "keyring2john.py",
+        "exts": [],
+        "desc": "GNOME Keyring (Linux şifrə anbarı) üçün."
+      },
+      {
+        "tool": "keychain2john.py",
+        "exts": [],
+        "desc": "Apple Keychain (macOS şifrə anbarı) üçün."
+      }
+    ]
+  },
+  {
+    "id": "kripto",
+    "title": "₿ Kripto pul kisələri",
+    "desc": "Bitcoin, Ethereum və digər rəqəmsal pul kisələri.",
+    "items": [
+      {
+        "tool": "bitcoin2john.py",
+        "exts": [
+          ".dat"
+        ],
+        "desc": "Bitcoin pul kisəsi (wallet.dat) üçün."
+      },
+      {
+        "tool": "ethereum2john.py",
+        "exts": [],
+        "desc": "Ethereum pul kisəsi üçün."
+      },
+      {
+        "tool": "electrum2john.py",
+        "exts": [],
+        "desc": "Electrum Bitcoin pul kisəsi üçün."
+      },
+      {
+        "tool": "multibit2john.py",
+        "exts": [],
+        "desc": "MultiBit pul kisəsi üçün."
+      },
+      {
+        "tool": "blockchain2john.py",
+        "exts": [],
+        "desc": "Blockchain.com pul kisəsi üçün."
+      },
+      {
+        "tool": "monero2john.py",
+        "exts": [],
+        "desc": "Monero (XMR) pul kisəsi üçün."
+      },
+      {
+        "tool": "bitshares2john.py",
+        "exts": [],
+        "desc": "BitShares pul kisəsi üçün."
+      },
+      {
+        "tool": "tezos2john.py",
+        "exts": [],
+        "desc": "Tezos pul kisəsi üçün."
+      },
+      {
+        "tool": "neo2john.py",
+        "exts": [],
+        "desc": "NEO pul kisəsi üçün."
+      }
+    ]
+  },
+  {
+    "id": "disk",
+    "title": "💽 Disk şifrələməsi",
+    "desc": "Bütöv diskin və ya konteynerin şifrəsi.",
+    "items": [
+      {
+        "tool": "bitlocker2john.exe",
+        "exts": [],
+        "desc": "Windows BitLocker ilə şifrələnmiş disk üçün."
+      },
+      {
+        "tool": "truecrypt2john.py",
+        "exts": [],
+        "desc": "TrueCrypt şifrəli konteyner üçün."
+      },
+      {
+        "tool": "diskcryptor2john.py",
+        "exts": [],
+        "desc": "DiskCryptor şifrəli disk üçün."
+      },
+      {
+        "tool": "luks2john.py",
+        "exts": [],
+        "desc": "Linux LUKS şifrəli disk üçün."
+      },
+      {
+        "tool": "dmg2john.exe",
+        "exts": [
+          ".dmg"
+        ],
+        "desc": "Apple macOS disk görüntüsü (.dmg) üçün."
+      },
+      {
+        "tool": "dmg2john.py",
+        "exts": [
+          ".dmg"
+        ],
+        "desc": "Apple macOS disk görüntüsü (.dmg) üçün (python versiya)."
+      },
+      {
+        "tool": "geli2john.py",
+        "exts": [],
+        "desc": "FreeBSD GELI şifrəli disk üçün."
+      },
+      {
+        "tool": "openbsd_softraid2john.py",
+        "exts": [],
+        "desc": "OpenBSD softraid şifrəli disk üçün."
+      },
+      {
+        "tool": "vdi2john.pl",
+        "exts": [
+          ".vdi"
+        ],
+        "desc": "VirtualBox disk görüntüsü (.vdi) üçün."
+      },
+      {
+        "tool": "vmx2john.py",
+        "exts": [
+          ".vmx",
+          ".vmdk"
+        ],
+        "desc": "VMware virtual maşın faylı üçün."
+      },
+      {
+        "tool": "encfs2john.py",
+        "exts": [],
+        "desc": "EncFS şifrəli qovluq (Linux) üçün."
+      },
+      {
+        "tool": "ecryptfs2john.py",
+        "exts": [],
+        "desc": "eCryptfs şifrəli qovluq (Linux) üçün."
+      },
+      {
+        "tool": "bestcrypt2john.py",
+        "exts": [],
+        "desc": "BestCrypt şifrəli konteyner üçün."
+      },
+      {
+        "tool": "bks2john.py",
+        "exts": [
+          ".bks"
+        ],
+        "desc": "Java BouncyCastle açar anbarı (.bks) üçün."
+      },
+      {
+        "tool": "keystore2john.py",
+        "exts": [
+          ".jks"
+        ],
+        "desc": "Java KeyStore (.jks) sertifikat anbarı üçün."
+      }
+    ]
+  },
+  {
+    "id": "sebeke",
+    "title": "📶 Şəbəkə və WiFi",
+    "desc": "WiFi, VPN, router və şəbəkə cihazları.",
+    "items": [
+      {
+        "tool": "wpapcap2john.exe",
+        "exts": [
+          ".pcap",
+          ".cap"
+        ],
+        "desc": "WiFi WPA/WPA2 şəbəkə izləmə faylı (.pcap) üçün."
+      },
+      {
+        "tool": "hccap2john.exe",
+        "exts": [
+          ".hccap"
+        ],
+        "desc": "WiFi handshake faylı (hashcat formatı) üçün."
+      },
+      {
+        "tool": "hccapx2john.py",
+        "exts": [
+          ".hccapx"
+        ],
+        "desc": "WiFi handshake faylı (yeni hashcat formatı) üçün."
+      },
+      {
+        "tool": "pcap2john.py",
+        "exts": [
+          ".pcap"
+        ],
+        "desc": "Ümumi şəbəkə izləmə faylı (.pcap) üçün."
+      },
+      {
+        "tool": "ikescan2john.py",
+        "exts": [],
+        "desc": "IKE/VPN skan nəticəsi üçün."
+      },
+      {
+        "tool": "radius2john.py",
+        "exts": [],
+        "desc": "RADIUS şəbəkə autentifikasiyası üçün."
+      },
+      {
+        "tool": "radius2john.pl",
+        "exts": [],
+        "desc": "RADIUS şəbəkə autentifikasiyası üçün (perl versiya)."
+      },
+      {
+        "tool": "cisco2john.pl",
+        "exts": [],
+        "desc": "Cisco cihaz konfiq şifrəsi üçün."
+      },
+      {
+        "tool": "aruba2john.py",
+        "exts": [],
+        "desc": "Aruba şəbəkə cihazı şifrəsi üçün."
+      },
+      {
+        "tool": "sipdump2john.py",
+        "exts": [],
+        "desc": "SIP (IP telefoniya) autentifikasiyası üçün."
+      },
+      {
+        "tool": "filezilla2john.py",
+        "exts": [
+          ".xml"
+        ],
+        "desc": "FileZilla FTP parolları (sitemanager.xml) üçün."
+      },
+      {
+        "tool": "network2john.lua",
+        "exts": [],
+        "desc": "Şəbəkə konfiqurasiya faylı üçün."
+      }
+    ]
+  },
+  {
+    "id": "sistem",
+    "title": "🖥️ Əməliyyat sistemi",
+    "desc": "Windows, macOS, Linux, Android daxili parolları.",
+    "items": [
+      {
+        "tool": "mac2john.py",
+        "exts": [],
+        "desc": "macOS istifadəçi parolu (shadow faylı) üçün."
+      },
+      {
+        "tool": "mac2john-alt.py",
+        "exts": [],
+        "desc": "macOS istifadəçi parolu (alternativ versiya)."
+      },
+      {
+        "tool": "lion2john.pl",
+        "exts": [],
+        "desc": "macOS Lion versiyası üçün."
+      },
+      {
+        "tool": "lion2john-alt.pl",
+        "exts": [],
+        "desc": "macOS Lion versiyası (alternativ)."
+      },
+      {
+        "tool": "aix2john.pl",
+        "exts": [],
+        "desc": "IBM AIX əməliyyat sistemi parolu üçün."
+      },
+      {
+        "tool": "aix2john.py",
+        "exts": [],
+        "desc": "IBM AIX əməliyyat sistemi parolu üçün (python)."
+      },
+      {
+        "tool": "androidbackup2john.py",
+        "exts": [
+          ".ab"
+        ],
+        "desc": "Android ehtiyat nüsxəsi (.ab faylı) üçün."
+      },
+      {
+        "tool": "androidfde2john.py",
+        "exts": [],
+        "desc": "Android disk şifrələməsi (FDE) üçün."
+      },
+      {
+        "tool": "krb2john.py",
+        "exts": [],
+        "desc": "Kerberos şəbəkə bileti üçün."
+      },
+      {
+        "tool": "kirbi2john.py",
+        "exts": [
+          ".kirbi"
+        ],
+        "desc": "Kerberos bilet faylı (.kirbi) üçün."
+      },
+      {
+        "tool": "kdcdump2john.py",
+        "exts": [],
+        "desc": "Kerberos KDC məlumat dampı üçün."
+      },
+      {
+        "tool": "ccache2john.py",
+        "exts": [],
+        "desc": "Kerberos keş faylı üçün."
+      },
+      {
+        "tool": "ps_token2john.py",
+        "exts": [],
+        "desc": "PowerShell token faylı üçün."
+      },
+      {
+        "tool": "racf2john.exe",
+        "exts": [],
+        "desc": "IBM mainframe RACF parolu üçün."
+      },
+      {
+        "tool": "cracf2john.py",
+        "exts": [],
+        "desc": "IBM mainframe RACF parolu üçün (python)."
+      },
+      {
+        "tool": "known_hosts2john.py",
+        "exts": [],
+        "desc": "SSH known_hosts faylı üçün."
+      },
+      {
+        "tool": "htdigest2john.py",
+        "exts": [],
+        "desc": "Apache veb-server .htdigest parolu üçün."
+      }
+    ]
+  },
+  {
+    "id": "ssh_sertifikat",
+    "title": "🔐 SSH və sertifikatlar",
+    "desc": "Açarlar, sertifikatlar, imzalar.",
+    "items": [
+      {
+        "tool": "ssh2john.py",
+        "exts": [
+          ".pem",
+          ".key"
+        ],
+        "desc": "SSH özəl açarı (id_rsa və s.) üçün."
+      },
+      {
+        "tool": "putty2john.exe",
+        "exts": [
+          ".ppk"
+        ],
+        "desc": "PuTTY SSH açarı (.ppk) üçün."
+      },
+      {
+        "tool": "pem2john.py",
+        "exts": [
+          ".pem"
+        ],
+        "desc": "PEM formatlı sertifikat/açar üçün."
+      },
+      {
+        "tool": "pfx2john.py",
+        "exts": [
+          ".pfx",
+          ".p12"
+        ],
+        "desc": "PFX/P12 sertifikat faylı üçün."
+      },
+      {
+        "tool": "pse2john.py",
+        "exts": [
+          ".pse"
+        ],
+        "desc": "SAP PSE sertifikat anbarı üçün."
+      },
+      {
+        "tool": "openssl2john.py",
+        "exts": [],
+        "desc": "OpenSSL ilə şifrələnmiş fayl üçün."
+      },
+      {
+        "tool": "gpg2john.exe",
+        "exts": [
+          ".gpg",
+          ".asc"
+        ],
+        "desc": "GPG/PGP şifrəli açar üçün."
+      },
+      {
+        "tool": "sap2john.pl",
+        "exts": [],
+        "desc": "SAP sistemi parolu üçün."
+      }
+    ]
+  },
+  {
+    "id": "messenger",
+    "title": "💬 Brauzer və mesajlaşma",
+    "desc": "Firefox, Signal, Telegram, iPhone ehtiyat nüsxələri.",
+    "items": [
+      {
+        "tool": "mozilla2john.py",
+        "exts": [],
+        "desc": "Firefox/Thunderbird parol bazası üçün."
+      },
+      {
+        "tool": "signal2john.py",
+        "exts": [],
+        "desc": "Signal messenger bazası üçün."
+      },
+      {
+        "tool": "telegram2john.py",
+        "exts": [],
+        "desc": "Telegram desktop sessiyası üçün."
+      },
+      {
+        "tool": "itunes_backup2john.pl",
+        "exts": [],
+        "desc": "iTunes/iPhone ehtiyat nüsxəsi üçün."
+      },
+      {
+        "tool": "applenotes2john.py",
+        "exts": [],
+        "desc": "Apple Notes şifrəli qeydi üçün."
+      },
+      {
+        "tool": "andotp2john.py",
+        "exts": [],
+        "desc": "andOTP (2FA tətbiqi) ehtiyat nüsxəsi üçün."
+      },
+      {
+        "tool": "deepsound2john.py",
+        "exts": [],
+        "desc": "DeepSound audio-stego faylı üçün."
+      }
+    ]
+  },
+  {
+    "id": "diger",
+    "title": "🧩 Digər / xüsusi alətlər",
+    "desc": "Az rastlanan, xüsusi proqram formatları.",
+    "items": [
+      {
+        "tool": "ansible2john.py",
+        "exts": [],
+        "desc": "Ansible Vault şifrəli fayl üçün."
+      },
+      {
+        "tool": "mongodb2john.js",
+        "exts": [],
+        "desc": "MongoDB verilənlər bazası parolu üçün."
+      },
+      {
+        "tool": "ejabberd2john.py",
+        "exts": [],
+        "desc": "ejabberd mesajlaşma server parolu üçün."
+      },
+      {
+        "tool": "prosody2john.py",
+        "exts": [],
+        "desc": "Prosody XMPP server parolu üçün."
+      },
+      {
+        "tool": "lotus2john.py",
+        "exts": [],
+        "desc": "IBM Lotus Notes parolu üçün."
+      },
+      {
+        "tool": "money2john.py",
+        "exts": [],
+        "desc": "Microsoft Money fayl parolu üçün."
+      },
+      {
+        "tool": "mcafee_epo2john.py",
+        "exts": [],
+        "desc": "McAfee ePO admin parolu üçün."
+      },
+      {
+        "tool": "ibmiscanner2john.py",
+        "exts": [],
+        "desc": "IBM i (AS/400) skaner nəticəsi üçün."
+      },
+      {
+        "tool": "adxcsouf2john.py",
+        "exts": [],
+        "desc": "Xüsusi format — az rastlanan."
+      },
+      {
+        "tool": "aem2john.py",
+        "exts": [],
+        "desc": "Adobe Experience Manager parolu üçün."
+      },
+      {
+        "tool": "axcrypt2john.py",
+        "exts": [
+          ".axx"
+        ],
+        "desc": "AxCrypt şifrəli fayl (.axx) üçün."
+      },
+      {
+        "tool": "strip2john.py",
+        "exts": [],
+        "desc": "STRIP şifrə meneceri üçün."
+      },
+      {
+        "tool": "sspr2john.py",
+        "exts": [],
+        "desc": "SSPR (self-service parol sıfırlama) üçün."
+      },
+      {
+        "tool": "padlock2john.py",
+        "exts": [],
+        "desc": "Padlock şifrə meneceri üçün."
+      },
+      {
+        "tool": "uaf2john.exe",
+        "exts": [],
+        "desc": "FIDO UAF autentifikasiya faylı üçün."
+      },
+      {
+        "tool": "DPAPImk2john.py",
+        "exts": [],
+        "desc": "Windows DPAPI master key üçün."
+      },
+      {
+        "tool": "apex2john.py",
+        "exts": [],
+        "desc": "APEX bazası üçün."
+      },
+      {
+        "tool": "pgpdisk2john.py",
+        "exts": [],
+        "desc": "PGP Disk şifrəli bölmə üçün."
+      },
+      {
+        "tool": "pgpsda2john.py",
+        "exts": [],
+        "desc": "PGP Self-Decrypting Archive üçün."
+      },
+      {
+        "tool": "pgpwde2john.py",
+        "exts": [],
+        "desc": "PGP Whole Disk Encryption üçün."
+      }
+    ]
+  }
+]
